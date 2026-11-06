@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="en" data-refpop="{&quot;open&quot;:&quot;Open in the notes →&quot;,&quot;goto&quot;:&quot;Go there →&quot;,&quot;loading&quot;:&quot;Loading…&quot;,&quot;failed&quot;:&quot;Could not load this reference.&quot;}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Finite-spin relaxation · Statistical Physics</title><meta name="description" content="Evolve the exact probability law of three spins under heat-bath updates. Compare it with the Gibbs law and follow relative entropy over time."><link rel="icon" href="/statistine-fizika/favicon.svg"><link rel="alternate" hreflang="lt" href="/statistine-fizika/simulations/heat-bath"><link rel="alternate" hreflang="en" href="/statistine-fizika/en/simulations/heat-bath"><script>
+      // Applied before first paint, so the page never flashes the wrong theme.
+      (function () {
+        try {
+          var t = localStorage.getItem("matfiz-hub-theme");
+          if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/statistine-fizika/_astro/Base.P90IWuKG.css"><link rel="stylesheet" href="/statistine-fizika/_astro/SimulationPage.DZjPwlYK.css"><style>.simulation-catalogue{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin:0 0 3rem;padding:0;list-style:none;display:grid}.simulation-catalogue>li{min-width:0}.simulation-card{border:1px solid var(--rule);border-radius:var(--radius);background:var(--bg-raised);height:100%;color:var(--text);padding:1.5rem;text-decoration:none;display:block}.simulation-card:hover{border-color:var(--accent)}.simulation-card h2{margin:.6rem 0;font-size:1.35rem}.simulation-card p{margin:.5rem 0}.simulation-method{color:var(--text-muted);font-size:.8rem;font-family:var(--font-ui)}.simulation-go{color:var(--accent-text);margin-top:1rem;font-weight:600;display:block}.simulation{max-width:64rem;margin:0 auto 3rem}.simulation h2{font-size:1.4rem;line-height:1.4}.sim-controls{border:1px solid var(--rule);border-radius:var(--radius);background:var(--bg-sunken);flex-wrap:wrap;align-items:end;gap:1rem;margin:1.5rem 0;padding:1.2rem;display:flex}.sim-field{flex-direction:column;flex:10rem;gap:.4rem;min-width:0;display:flex}.sim-field label{font-size:.9rem;font-weight:600}.sim-field input,.sim-field select,.sim-controls select,.sim-controls input{max-width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:.4rem}.sim-controls input[type=range]{width:100%;accent-color:var(--accent);padding:0}.sim-controls button,.simulation button{font:inherit;cursor:pointer;background:var(--bg-raised);color:var(--accent-text);border:1px solid var(--accent);border-radius:5px;min-height:2.5rem;padding:.45rem .8rem}.simulation button:hover{background:var(--bg-sunken)}.simulation input:focus-visible,.simulation select:focus-visible,.simulation button:focus-visible,.simulation summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.sim-readouts{font-variant-numeric:tabular-nums;flex-wrap:wrap;gap:.75rem 1.5rem;padding:1rem 0;display:flex}.sim-readouts>div{min-width:7rem}.sim-readouts dt{color:var(--text-muted);font-size:.85rem}.sim-readouts dd{margin:.2rem 0;font-weight:650}.sim-chart{max-width:100%;margin:1.5rem 0;overflow-x:auto}.sim-chart svg{width:100%;min-width:280px;height:auto;color:var(--text);display:block}.sim-table{max-width:100%;margin:1rem 0;overflow-x:auto}.sim-table table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:100%;font-size:.9rem}.sim-table th,.sim-table td{border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap;padding:.4rem .7rem}.sim-table th:first-child,.sim-table td:first-child{text-align:left}.sim-table caption{text-align:left;margin-bottom:.5rem;font-weight:600}.sim-note{color:var(--text-muted);max-width:65ch;font-size:.93rem}.simulation details summary{cursor:pointer;color:var(--accent-text);font-weight:600}.simulation-related{border-top:1px solid var(--rule);margin:3rem 0;padding-top:1.5rem}.simulation-related h2{font-size:1.2rem}.simulation-related ul{gap:1.5rem;padding:0;list-style:none;display:flex}.simulation svg text{font-family:var(--font-ui);fill:currentColor}.simulation .sr-only{clip:rect(0,0,0,0);white-space:nowrap;border:0;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;position:absolute!important}@media (width<=46rem){.simulation-catalogue{grid-template-columns:1fr}.simulation-card{padding:1.2rem}.sim-controls{gap:.8rem;padding:.9rem}.sim-readouts{gap:.7rem 1rem}.sim-readouts>div{min-width:6rem}}.simulation{--line:var(--rule);--muted:var(--text-muted)}table.sim-table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:100%;font-size:.9rem}.simulation p:has(.katex){max-width:100%;padding-bottom:.25rem;overflow-x:auto}
+</style></head><body><!-- The page-top blackboard: decoration only, so hidden from assistive
+         technology, search indexing (it is outside main) and print. --><div class="board" aria-hidden="true"><div class="board-ink"></div></div><script>
+      // Fade the board out over the first 60% of a screen of scrolling.
+      (function () {
+        var board = document.querySelector(".board"), frame = 0;
+        if (!board) return;
+        function update() {
+          frame = 0;
+          board.style.opacity = String(Math.max(0, 1 - window.scrollY / (window.innerHeight * 0.6)));
+        }
+        window.addEventListener("scroll", function () {
+          if (!frame) frame = requestAnimationFrame(update);
+        }, { passive: true });
+        update();
+      })();
+    </script><a class="skip-link" href="#main">Skip to content</a><header class="site-header statistical-header"><div class="wrap bar"><a class="brand" href="/statistine-fizika/en/">Statistical Physics</a><nav class="site-nav"><div class="nav-links"><a href="/statistine-fizika/en/">Lectures</a><a href="/statistine-fizika/en/problems">Problems</a><a href="/statistine-fizika/en/review">Review</a><a href="/statistine-fizika/en/simulations" aria-current="page">Simulations</a><a href="/statistine-fizika/en/ai">Study with AI</a><a href="/statistine-fizika/en/literature">Bibliography</a><a href="/statistine-fizika/en/about">About</a><a href="/statistine-fizika/en/search">Search</a></div><a class="matfiz-user-nav" href="/statistine-fizika/en/user" data-matfiz-nav data-label="My progress" aria-label="My progress" title="My progress" data-matfiz-course="{&quot;version&quot;:1,&quot;id&quot;:&quot;statistical-physics&quot;,&quot;prefix&quot;:&quot;statistical-physics-&quot;,&quot;titles&quot;:{&quot;lt&quot;:&quot;Statistinė fizika&quot;,&quot;en&quot;:&quot;Statistical Physics&quot;},&quot;homes&quot;:{&quot;lt&quot;:&quot;/statistine-fizika/&quot;,&quot;en&quot;:&quot;/statistine-fizika/en/&quot;},&quot;details&quot;:{&quot;lt&quot;:&quot;/statistine-fizika/&quot;,&quot;en&quot;:&quot;/statistine-fizika/en/&quot;}}" hidden data-astro-cid-nkyzi5h7><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-nkyzi5h7><path d="M3 3v18h18" data-astro-cid-nkyzi5h7></path><path d="m7 15 4-4 3 3 5-6" data-astro-cid-nkyzi5h7></path></svg></a><script type="module" src="/statistine-fizika/_astro/UserNav.astro_astro_type_script_index_0_lang.CBJQd0pH.js"></script><div class="lang-switch" role="group" aria-label="Language"><a href="/statistine-fizika/simulations/heat-bath" hreflang="lt" lang="lt" aria-label="Lietuvių" title="Lietuvių">LT</a><a href="/statistine-fizika/en/simulations/heat-bath" hreflang="en" lang="en" aria-label="English" title="English" aria-current="true">EN</a></div><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark theme"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button></nav></div></header><main class="wrap" id="main" data-pagefind-body="true"><header class="page-head"><p class="eyebrow"><a href="/statistine-fizika/en/simulations">← All simulations</a></p><h1>Finite-spin relaxation</h1><p class="lede">Evolve the exact probability law of three spins under heat-bath updates. Compare it with the Gibbs law and follow relative entropy over time.</p><p class="simulation-method">Exact transition matrix</p></header><div class="simulation" data-simulation="heat-bath"><div class="prose"><section class="heat-lab" data-heat-lab data-lang="en" aria-labelledby="lab-title">
+  <header class="lab-intro">
+    <h2 id="lab-title">A finite heat-bath model</h2>
+    <p>Follow the probability law of three spins on a ring. Each update chooses one of the three sites uniformly and redraws its spin from the Gibbs conditional law. The eight probabilities evolve by the exact transition matrix, without random sampling.</p>
+    <p class="lab-model">The weight is exp[K(σ₁σ₂ + σ₂σ₃ + σ₃σ₁) + B(σ₁ + σ₂ + σ₃)]. Each of the three edges is counted once. The conditional probability of a plus spin is 1 / (1 + exp[−2(B + K × the sum of its two neighbours)]).</p>
+  </header>
+  <form class="lab-controls" aria-label="A finite heat-bath model">
+    <div class="lab-control">
+      <label for="lab-k">Coupling K <output for="lab-k" data-lab-k-value>0.40</output></label>
+      <input id="lab-k" name="lab-k" type="range" min="0" max="1.5" step="0.05" value="0.4">
+    </div>
+    <div class="lab-control">
+      <label for="lab-b">Field B <output for="lab-b" data-lab-b-value>0.00</output></label>
+      <input id="lab-b" name="lab-b" type="range" min="-1" max="1" step="0.05" value="0">
+    </div>
+    <div class="lab-control">
+      <label for="lab-initial">Initial law</label>
+      <select id="lab-initial" name="lab-initial">
+        <option value="plus">All plus</option>
+        <option value="minus">All minus</option>
+        <option value="uniform">Uniform over eight configurations</option>
+      </select>
+    </div>
+    <div class="lab-actions">
+      <button type="button" data-lab-action="step">Step</button>
+      <button type="button" data-lab-action="ten">10 steps</button>
+      <button type="button" data-lab-action="reset">Reset</button>
+    </div>
+  </form>
+  <p class="lab-restart-note">Changing a parameter or the initial law starts a new run.</p>
+  <noscript><p>The initial probabilities are shown below. Enable JavaScript to perform updates.</p></noscript>
+  <div class="lab-summary">
+    <div><span>Updates</span> <output data-lab-step>0</output></div>
+    <div><span>Relative entropy D(qₙ ∥ π)</span> <output data-lab-kl>1.1667005</output></div>
+  </div>
+  <section aria-labelledby="lab-distribution-title">
+    <h2 id="lab-distribution-title">Current and equilibrium probabilities</h2>
+    <div class="lab-legend"><span><i class="lab-key-current" aria-hidden="true"></i>Current law qₙ</span><span><i class="lab-key-gibbs" aria-hidden="true"></i>Gibbs law π</span></div>
+    <div class="lab-bars" data-lab-bars aria-hidden="true"><div class="lab-bar-row"><span class="lab-state">− − −</span><div class="lab-track"><div class="lab-bar-current" style="width:0%"></div></div><div class="lab-track"><div class="lab-bar-gibbs" style="width:31.13926965268112%"></div></div></div><div class="lab-bar-row"><span class="lab-state">+ − −</span><div class="lab-track"><div class="lab-bar-current" style="width:0%"></div></div><div class="lab-track"><div class="lab-bar-gibbs" style="width:6.286910115772961%"></div></div></div><div class="lab-bar-row"><span class="lab-state">− + −</span><div class="lab-track"><div class="lab-bar-current" style="width:0%"></div></div><div class="lab-track"><div class="lab-bar-gibbs" style="width:6.286910115772961%"></div></div></div><div class="lab-bar-row"><span class="lab-state">+ + −</span><div class="lab-track"><div class="lab-bar-current" style="width:0%"></div></div><div class="lab-track"><div class="lab-bar-gibbs" style="width:6.286910115772961%"></div></div></div><div class="lab-bar-row"><span class="lab-state">− − +</span><div class="lab-track"><div class="lab-bar-current" style="width:0%"></div></div><div class="lab-track"><div class="lab-bar-gibbs" style="width:6.286910115772961%"></div></div></div><div class="lab-bar-row"><span class="lab-state">+ − +</span><div class="lab-track"><div class="lab-bar-current" style="width:0%"></div></div><div class="lab-track"><div class="lab-bar-gibbs" style="width:6.286910115772961%"></div></div></div><div class="lab-bar-row"><span class="lab-state">− + +</span><div class="lab-track"><div class="lab-bar-current" style="width:0%"></div></div><div class="lab-track"><div class="lab-bar-gibbs" style="width:6.286910115772961%"></div></div></div><div class="lab-bar-row"><span class="lab-state">+ + +</span><div class="lab-track"><div class="lab-bar-current" style="width:100%"></div></div><div class="lab-track"><div class="lab-bar-gibbs" style="width:31.13926965268112%"></div></div></div></div>
+    <div class="table-scroll">
+      <table class="lab-probability-table">
+        <caption>Probability values</caption>
+        <thead><tr><th scope="col">Configuration (σ₁, σ₂, σ₃)</th><th scope="col">Current law qₙ</th><th scope="col">Gibbs law π</th></tr></thead>
+        <tbody data-lab-rows><tr><th scope="row">− − −</th><td>0</td><td>0.31139270</td></tr><tr><th scope="row">+ − −</th><td>0</td><td>0.06286910</td></tr><tr><th scope="row">− + −</th><td>0</td><td>0.06286910</td></tr><tr><th scope="row">+ + −</th><td>0</td><td>0.06286910</td></tr><tr><th scope="row">− − +</th><td>0</td><td>0.06286910</td></tr><tr><th scope="row">+ − +</th><td>0</td><td>0.06286910</td></tr><tr><th scope="row">− + +</th><td>0</td><td>0.06286910</td></tr><tr><th scope="row">+ + +</th><td>1</td><td>0.31139270</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <section aria-labelledby="lab-history-title">
+    <h2 id="lab-history-title">Relative entropy over the run</h2>
+    <p>Relative entropy cannot increase under this update because π is stationary. Values use natural logarithms and floating-point arithmetic.</p>
+    <div data-lab-chart><svg class="lab-history" viewBox="0 0 560 140" role="img" aria-label="Relative entropy by update number"><path d="M34 12V112H544" fill="none" stroke="currentColor" opacity=".35"/><polyline points="34,18" fill="none" stroke="var(--accent, #8c2d19)" stroke-width="2.5"/><circle cx="34" cy="18" r="3" fill="var(--accent, #8c2d19)"/><text x="34" y="132" font-size="11" fill="currentColor">0</text><text x="30" y="14" text-anchor="end" font-size="10" fill="currentColor">1.17</text></svg></div>
+    <details class="lab-history-details">
+      <summary>Show the entropy values</summary>
+      <div class="table-scroll"><table><thead><tr><th scope="col">Update</th><th scope="col">Relative entropy</th></tr></thead><tbody data-lab-history><tr><th scope="row">0</th><td>1.1667005</td></tr></tbody></table></div>
+    </details>
+  </section>
+  <p class="lab-limit">This is a finite three-spin example. It illustrates stationarity and relaxation in a chosen dynamics. It does not establish an infinite-volume phase transition or a relaxation rate independent of system size.</p>
+  <p class="sr-only" data-lab-status role="status" aria-live="polite"></p>
+</section>
+</div><script type="module" src="/statistine-fizika/_astro/HeatBath.astro_astro_type_script_index_0_lang.DlgCD0fz.js"></script></div><nav class="simulation-related" aria-label="Related lectures"><h2>Read the mathematics</h2><ul><li><a href="/statistine-fizika/en/lectures/14">Lecture 14</a></li></ul><p><a href="/statistine-fizika/en/simulations">All simulations →</a></p></nav></main><footer class="site-footer"><div class="wrap"><p>Statistical Physics — Equilibrium, phases and relaxation. Exercise hints, answers and worked solutions open when you choose them.</p></div></footer><script>
+      document.querySelector("[data-theme-toggle]")?.addEventListener("click", function () {
+        var root = document.documentElement;
+        var current = root.getAttribute("data-theme");
+        if (!current) {
+          current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        var next = current === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("matfiz-hub-theme", next); } catch (e) {}
+      });
+      window.addEventListener("storage", function (event) {
+        if (event.key !== "matfiz-hub-theme" && event.key !== null) return;
+        if (event.newValue === "light" || event.newValue === "dark") {
+          document.documentElement.setAttribute("data-theme", event.newValue);
+        } else document.documentElement.removeAttribute("data-theme");
+      });
+    </script><script type="module" src="/statistine-fizika/_astro/Base.astro_astro_type_script_index_0_lang.imv4-qIQ.js"></script></body></html>
